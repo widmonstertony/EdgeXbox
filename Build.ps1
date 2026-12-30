@@ -29,3 +29,14 @@ foreach($app in 'DetectEdge','EdgeReconnect','EdgeXbox'){
  }
 }
 Write-Host 'Build and mapping tests passed.'
+
+# Bundle only EdgeXbox and its managed client. Vendor installers stay on the publishers' sites.
+$setup=Join-Path $bin 'EdgeXbox-Setup.exe'
+$opts=@('/nologo','/platform:x64','/optimize+','/target:winexe','/codepage:65001',"/out:$setup",'/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.ServiceProcess.dll')
+foreach($name in 'EdgeXbox.exe','EdgeReconnect.exe','DetectEdge.exe','Nefarius.ViGEm.Client.dll'){$opts+="/resource:$bin\$name,$name"}
+foreach($name in 'Setup.ps1','THIRD-PARTY.md'){$opts+="/resource:$PSScriptRoot\$name,$name"}
+& "$cs\csc.exe" @opts "$src\Bootstrap.cs" "$src\EdgePair.cs"
+if($LASTEXITCODE){throw 'Setup compile failed'}
+$test=Start-Process -FilePath $setup -WindowStyle Hidden -ArgumentList '--self-test' -Wait -PassThru
+if($test.ExitCode){throw 'Setup self tests failed'}
+Write-Host 'One-click installer and dependency self-tests passed.'

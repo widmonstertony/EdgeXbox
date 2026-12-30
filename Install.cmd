@@ -1,6 +1,8 @@
 @echo off
 cd /d "%~dp0"
-"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "%~dp0Setup.ps1"
-set result=%errorlevel%
-pause
-exit /b %result%
+if not exist "bin\EdgeXbox-Setup.exe" (
+  echo Download EdgeXbox-Setup.exe from Releases or build the source with Build.ps1 first.
+  pause
+  exit /b 1
+)
+"bin\EdgeXbox-Setup.exe"

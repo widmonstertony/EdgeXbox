@@ -1,5 +1,6 @@
-﻿param([switch]$CheckOnly,[switch]$Remove)
+﻿param([switch]$CheckOnly,[switch]$Remove,[switch]$PayloadTest)
 $ErrorActionPreference='Stop'
+[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new($false)
 if(![Environment]::Is64BitProcess){throw 'Use 64-bit Windows PowerShell.'}
 $bin=Join-Path $PSScriptRoot 'bin'
 $target=Join-Path $env:LOCALAPPDATA 'EdgeXboxPortable'
@@ -10,6 +11,11 @@ $bridge=Join-Path $env:ProgramFiles 'PadSense\padsense.exe'
 $links=Join-Path ([Environment]::GetFolderPath('Startup')) 'EdgeXbox Portable.lnk'
 $linkr=Join-Path ([Environment]::GetFolderPath('Startup')) 'EdgeXbox Reconnect.lnk'
 $files=@('EdgeXbox.exe','EdgeReconnect.exe','Nefarius.ViGEm.Client.dll')
+if($PayloadTest){
+ foreach($n in ($files+@('DetectEdge.exe'))){if(!(Test-Path -LiteralPath "$bin\$n" -PathType Leaf)){throw "Missing payload $n"}}
+ Write-Host 'Payload OK'
+ return
+}
 $sh=New-Object -ComObject WScript.Shell
 function Invoke-Visibility([string[]]$Commands){
  $result=& $h @Commands
