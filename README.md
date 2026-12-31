@@ -46,3 +46,10 @@
 这是实验版。开发机上的原版工具已实测 Xbox 模式的 PS 打开、方向键切换和 PS 关闭，模拟《剑星》进程验证了自动切换。可迁移版通过编译、按键自检和设备识别。v0.2.0 已实测三个安装包的下载校验，并模拟 16 种依赖组合。未在第二台实体电脑完整安装或执行全新驱动安装，也未确认《剑星》实战中游戏栏的全部操作。未包含游戏 Mod、蓝牙配对数据、驱动或 PadSense。游戏和反作弊系统可能限制输入模拟，请遵守各游戏规则。Xbox 专属硬件功能和固件管理不在支持范围内。
 
 源码构建请用 Windows x64 PowerShell 运行 **.\Build.ps1**。脚本从 NuGet 获取固定版本的客户端并校验 SHA-256，也可用 -Package 指定同版本本地 nupkg。编译后运行 bin\EdgeXbox-Setup.exe。--check 只读检查，--self-test 进行离线测试，--verify-downloads 只下载和校验三个安装包，不运行它们。第三方许可见 [THIRD-PARTY.md](THIRD-PARTY.md)。
+
+
+## Software license
+
+Original code and documentation by widmonstertony may be used, modified and distributed commercially under the [MIT License](LICENSE). Keep the copyright and permission notice in all copies or substantial portions of the software.
+
+Third-party software, bundled libraries, trademarks and media retain their own terms.
